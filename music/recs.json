@@ -619,7 +619,38 @@
           "work": "피아노 협주곡 2번 c단조 Op.18"
         }
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "items": [
+        {
+          "born": 1743,
+          "composer": "보케리니",
+          "composerYears": "1743–1805",
+          "desc": "영화 <레이디킬러>(1955)에서 강도단이 현악 5중주단 행세를 하며 이 곡 음반을 틀어 두는 장면에 쓰였다. 우아하고 가벼운 궁정풍 춤곡.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=cdtAkTNfIho",
+          "note": "",
+          "performer": "오르페우스 체임버 오케스트라",
+          "slot": "영화 속 클래식",
+          "work": "현악 5중주 E장조 Op.11 No.5 중 미뉴에트"
+        },
+        {
+          "born": 1819,
+          "composer": "클라라 슈만",
+          "composerYears": "1819–1896",
+          "desc": "10대의 클라라가 쓴 협주곡의 느린 악장. 피아노와 첼로 독주가 조용히 대화하듯 노래한다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Mohz9UvniuU",
+          "note": "",
+          "performer": "다나에 되르켄",
+          "slot": "익숙한 명곡",
+          "work": "피아노 협주곡 a단조 Op.7 중 2악장 ‘로만체’"
+        }
+      ]
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

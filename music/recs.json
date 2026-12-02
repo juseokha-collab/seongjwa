@@ -650,7 +650,38 @@
           "work": "피아노 협주곡 a단조 Op.7 중 2악장 ‘로만체’"
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "items": [
+        {
+          "born": 1864,
+          "composer": "리하르트 슈트라우스",
+          "composerYears": "1864–1949",
+          "desc": "영화 <2001 스페이스 오디세이>에서 유인원이 뼈를 도구로 깨닫는 장면과 오프닝에 쓰였다. 장엄한 트럼펫과 팀파니가 해돋이를 그린다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=M-2ed2hY6Ck",
+          "note": "",
+          "performer": "헤르베르트 폰 카라얀 · 베를린 필하모닉",
+          "slot": "영화 속 클래식",
+          "work": "차라투스트라는 이렇게 말했다 Op.30 중 서주 ‘해돋이’"
+        },
+        {
+          "born": 1770,
+          "composer": "베토벤",
+          "composerYears": "1770–1827",
+          "desc": "잔잔한 셋잇단음 위로 어둡고 고요한 선율이 흐르는 베토벤의 대표 피아노곡.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=9pEWDyCBDJY",
+          "note": "",
+          "performer": "다니엘 바렌보임",
+          "slot": "익숙한 명곡",
+          "work": "피아노 소나타 14번 ‘월광’ Op.27 No.2 중 1악장"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }

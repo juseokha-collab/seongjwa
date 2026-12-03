@@ -681,7 +681,38 @@
           "work": "피아노 소나타 14번 ‘월광’ Op.27 No.2 중 1악장"
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "items": [
+        {
+          "born": 1810,
+          "composer": "쇼팽",
+          "composerYears": "1810–1849",
+          "desc": "영화 <피아니스트>에서 슈필만이 폐허 속 독일 장교 앞에서 연주하는 장면에 쓰였다. 고요한 서두가 폭풍처럼 번진다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=VmFmAvwO1pE",
+          "note": "",
+          "performer": "크리스티안 지메르만",
+          "slot": "영화 속 클래식",
+          "work": "발라드 1번 g단조 Op.23"
+        },
+        {
+          "born": 1866,
+          "composer": "에릭 사티",
+          "composerYears": "1866–1925",
+          "desc": "마디선 없이 흘러가는 신비로운 선율. 짐노페디만큼 사랑받는 사티의 대표곡이다.",
+          "era": "근현대",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=yMbDGlhowTc",
+          "note": "",
+          "performer": "알렉상드르 타로",
+          "slot": "익숙한 명곡",
+          "work": "그노시엔 1번"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }

@@ -712,7 +712,38 @@
           "work": "그노시엔 1번"
         }
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "items": [
+        {
+          "born": 1819,
+          "composer": "오펜바흐",
+          "composerYears": "1819–1880",
+          "desc": "영화 <인생은 아름다워>에서 귀도가 수용소에서 레코드를 틀어 아내 도라에게 마음을 전하는 장면에 쓰였다. 두 여성의 목소리가 물결처럼 흔들리는 이중창.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=4B39SppH9JI",
+          "note": "",
+          "performer": "안나 네트렙코 · 엘리나 가랑차",
+          "slot": "영화 속 클래식",
+          "work": "오페라 <호프만의 이야기> 중 '뱃노래'"
+        },
+        {
+          "born": 1756,
+          "composer": "모차르트",
+          "composerYears": "1756–1791",
+          "desc": "피아노 소나타 11번의 3악장. 경쾌한 리듬으로 누구나 한 번쯤 들어본 피아노 명곡.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=AzJYzCfvmsg",
+          "note": "",
+          "performer": "랑랑",
+          "slot": "익숙한 명곡",
+          "work": "피아노 소나타 11번 K.331 중 3악장 '터키 행진곡'"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }

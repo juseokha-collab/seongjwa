@@ -743,7 +743,38 @@
           "work": "피아노 소나타 11번 K.331 중 3악장 '터키 행진곡'"
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "born": 1756,
+          "composer": "모차르트",
+          "composerYears": "1756–1791",
+          "desc": "영화 <아웃 오브 아프리카>에서 데니스가 아프리카 초원에 축음기를 틀어 놓는 장면에 흐른다. 클라리넷이 노래하듯 이어지는 모차르트 말년의 느린 악장.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=VpDq4Wu2f0A",
+          "note": "",
+          "performer": "마르틴 프뢰스트",
+          "slot": "영화 속 클래식",
+          "work": "클라리넷 협주곡 A장조 K.622 중 2악장 아다지오"
+        },
+        {
+          "born": 1840,
+          "composer": "차이코프스키",
+          "composerYears": "1840–1893",
+          "desc": "백조가 된 오데트가 호숫가에 나타날 때 흐르는 오보에 선율로, '백조의 호수' 하면 떠오르는 바로 그 멜로디다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=ODCCkG2Hl0w",
+          "note": "",
+          "performer": "런던 심포니 오케스트라 · 피에르 몽퇴",
+          "slot": "익숙한 명곡",
+          "work": "발레 <백조의 호수> 중 2막 '정경'"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-07"
 }

@@ -774,7 +774,38 @@
           "work": "발레 <백조의 호수> 중 2막 '정경'"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "items": [
+        {
+          "born": 1792,
+          "composer": "로시니",
+          "composerYears": "1792–1868",
+          "desc": "작은북으로 시작해 경쾌하게 질주하는 서곡. 영화 <시계태엽 오렌지>에서 알렉스 일당이 버려진 극장에서 다른 패거리와 난투를 벌이는 장면에 쓰였다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=UxoIpaD8XdE",
+          "note": "",
+          "performer": "런던 심포니 오케스트라 · 클라우디오 아바도",
+          "slot": "영화 속 클래식",
+          "work": "오페라 <도둑까치> 서곡"
+        },
+        {
+          "born": 1685,
+          "composer": "바흐",
+          "composerYears": "1685–1750",
+          "desc": "\"빠바밤~\" 하고 내리꽂히는 첫 소절로 유명한 오르간 곡. 웅장한 파이프 오르간 소리를 온몸으로 느껴보세요.",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Nnuq9PXbywA",
+          "note": "",
+          "performer": "한스앙드레 슈탐",
+          "slot": "익숙한 명곡",
+          "work": "토카타와 푸가 d단조 BWV 565"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

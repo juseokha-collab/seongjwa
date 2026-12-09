@@ -967,7 +967,10 @@
     }
 
     var target = pos.x - visibleWidth/2;
-    wrap.scrollTo({left:Math.max(0,target), behavior:"smooth"});
+    // vertical too — categories stack into several lanes, so a person in a lower lane
+    // (e.g. 역사) can sit below the fold on first load and never get scrolled to without this
+    var targetTop = pos.y - wrap.clientHeight/2;
+    wrap.scrollTo({left:Math.max(0,target), top:Math.max(0,targetTop), behavior:"smooth"});
   }
 
   function escapeHtml(s){

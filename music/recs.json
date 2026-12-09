@@ -805,7 +805,38 @@
           "work": "토카타와 푸가 d단조 BWV 565"
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "items": [
+        {
+          "born": 1898,
+          "composer": "거슈윈",
+          "composerYears": "1898–1937",
+          "desc": "재즈와 클래식이 만난 곡. 영화 <맨해튼>에서 뉴욕 스카이라인 몽타주 오프닝을 장식했고, <위대한 개츠비>(2013)에서 개츠비가 불꽃놀이 속에 처음 등장하는 장면에 쓰였다.",
+          "era": "근현대",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=v4EBV9IEx5A",
+          "note": "",
+          "performer": "레너드 번스타인 · 뉴욕 필하모닉",
+          "slot": "영화 속 클래식",
+          "work": "랩소디 인 블루"
+        },
+        {
+          "born": 1811,
+          "composer": "리스트",
+          "composerYears": "1811–1886",
+          "desc": "파가니니의 선율을 피아노로 옮긴 곡. 고음의 '종소리'가 반짝이며 쉴 새 없이 울린다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Bdg_AgQ9JlQ",
+          "note": "",
+          "performer": "조성진",
+          "slot": "익숙한 명곡",
+          "work": "파가니니 대연습곡 3번 ‘라 캄파넬라’"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
 }

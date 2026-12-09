@@ -319,6 +319,15 @@
     activePeople.forEach(function(p){ if(pos[p.id].x+MARGIN_R > width) width = pos[p.id].x+MARGIN_R; });
     var scrollEl = document.getElementById("stageScroll");
     var minCanvasWidth = (scrollEl && scrollEl.clientWidth) ? scrollEl.clientWidth : 900;
+    // trailing scroll room so the rightmost people can still be centered outside the
+    // detail panel's overlay — scrollNodeIntoView() centers the uncovered width, but
+    // scrollTo() clamps at the content edge, so without this reserve a node near the
+    // end simply can't be scrolled far enough and stays stuck behind the panel
+    if(scrollEl && window.innerWidth>760){
+      var panelEl = document.getElementById("panel");
+      var panelW = panelEl ? panelEl.offsetWidth : 570;
+      width += Math.max(0, scrollEl.clientWidth/2 + panelW/2 - MARGIN_R);
+    }
 
     return {pos:pos, minY:minY, maxY:maxY, width:Math.max(width,minCanvasWidth), height:height, activeCats:activeCats, laneTop:laneTop, rowCountByCat:rowCountByCat, yearToX:scale.yearToX, ticks:scale.ticks};
   }

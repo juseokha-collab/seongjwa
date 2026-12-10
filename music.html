@@ -372,13 +372,13 @@
     var ul=h("ul");
     c.works.forEach(function(w){
       var li=h("li",w.liked?"liked":"");
-      li.appendChild(h("span","work-text",w.work+(w.note?"  — "+w.note:"")));
       if(w.link){
         var a=h("a","record-link","💿");
         a.href=w.link;a.target="_blank";a.rel="noopener";
         a.title="유튜브에서 듣기";a.setAttribute("aria-label","유튜브에서 듣기: "+w.work);
         li.appendChild(a);
       }
+      li.appendChild(h("span","work-text",w.work+(w.note?"  — "+w.note:"")));
       ul.appendChild(li);
     });
     d.appendChild(ul);

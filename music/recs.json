@@ -836,7 +836,38 @@
           "work": "파가니니 대연습곡 3번 ‘라 캄파넬라’"
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "items": [
+        {
+          "born": 1860,
+          "composer": "말러",
+          "composerYears": "1860–1911",
+          "desc": "현과 하프의 느린 악장. 영화 <베니스에서의 죽음>에서 증기선이 새벽 베네치아로 들어오는 첫 장면에 흐른다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=wSdXXmrtt9w",
+          "note": "",
+          "performer": "헤르베르트 폰 카라얀 · 베를린 필하모닉",
+          "slot": "영화 속 클래식",
+          "work": "교향곡 5번 중 4악장 ‘아다지에토’"
+        },
+        {
+          "born": 1685,
+          "composer": "헨델",
+          "composerYears": "1685–1759",
+          "desc": "붙잡힌 알미레나가 자유를 그리며 부르는 아리아. 단순하고 애절한 선율이 오래 남는다.",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=u-74WzKsFzI",
+          "note": "",
+          "performer": "필리프 자루스키",
+          "slot": "익숙한 명곡",
+          "work": "오페라 <리날도> 중 ‘울게 하소서’"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-09"
+  "updated": "2026-12-10"
 }

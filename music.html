@@ -78,10 +78,13 @@
   .detail h2{font-family:"Gowun Batang",serif;font-size:1.25rem;margin:0}
   .detail .meta{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--text-muted);margin:2px 0 10px}
   .detail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-  .detail li{font-size:.9rem;color:var(--text-secondary)}
+  .detail li{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text-secondary)}
   .detail li.liked{color:var(--text-primary)}
   .detail li.liked::before{content:"★ ";color:var(--gold)}
   .detail li:not(.liked)::before{content:"· ";color:var(--text-muted)}
+  .detail li .work-text{flex:1;min-width:0}
+  .detail .record-link{flex:none;text-decoration:none;font-size:1rem;line-height:1;opacity:.7;transition:opacity .15s,transform .15s}
+  .detail .record-link:hover{opacity:1;transform:scale(1.18) rotate(18deg)}
 
   .pending{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:12px;border:1px solid var(--gold);background:var(--gold-soft)}
   .pending p{margin:0;font-size:.88rem;color:var(--text-primary)}
@@ -316,7 +319,7 @@
       var k=it.composer||"?",v=view(d,i);
       if(!m[k])m[k]={name:k,born:it.born||null,years:it.composerYears||"",era:it.era||"",works:[],liked:0};
       if(!m[k].born&&it.born)m[k].born=it.born;
-      m[k].works.push({work:it.work,liked:v.liked,note:v.note});if(v.liked)m[k].liked++;
+      m[k].works.push({work:it.work,liked:v.liked,note:v.note,link:it.link});if(v.liked)m[k].liked++;
     })});
     return Object.keys(m).map(function(k){return m[k]});
   }
@@ -366,7 +369,18 @@
     d.hidden=false;d.innerHTML="";
     d.appendChild(h("h2",null,c.name));
     d.appendChild(h("div","meta",[c.years,c.era].filter(Boolean).join(" · ")+" · 추천 "+c.works.length+"곡"));
-    var ul=h("ul");c.works.forEach(function(w){ul.appendChild(h("li",w.liked?"liked":"",w.work+(w.note?"  — "+w.note:"")))});
+    var ul=h("ul");
+    c.works.forEach(function(w){
+      var li=h("li",w.liked?"liked":"");
+      li.appendChild(h("span","work-text",w.work+(w.note?"  — "+w.note:"")));
+      if(w.link){
+        var a=h("a","record-link","💿");
+        a.href=w.link;a.target="_blank";a.rel="noopener";
+        a.title="유튜브에서 듣기";a.setAttribute("aria-label","유튜브에서 듣기: "+w.work);
+        li.appendChild(a);
+      }
+      ul.appendChild(li);
+    });
     d.appendChild(ul);
   }
 

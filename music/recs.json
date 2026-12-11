@@ -867,7 +867,38 @@
           "work": "오페라 <리날도> 중 ‘울게 하소서’"
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "born": 1865,
+          "composer": "뒤카",
+          "composerYears": "1865–1935",
+          "desc": "영화 <판타지아>에서 미키마우스가 마법으로 빗자루를 부리다 온 방이 물바다가 되는 장면에 쓰였다. 괴테의 시를 그린 교향시.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=O_bdguZEI8Q",
+          "note": "",
+          "performer": "쿠르트 마주어 · 라이프치히 게반트하우스 관현악단",
+          "slot": "영화 속 클래식",
+          "work": "교향시 <마법사의 제자>"
+        },
+        {
+          "born": 1770,
+          "composer": "베토벤",
+          "composerYears": "1770–1827",
+          "desc": "'따따따 딴' 네 음으로 시작하는, 세상에서 가장 유명한 첫 소절. 운명이 문을 두드리는 소리로 불린다.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=n3EiRynr1Us",
+          "note": "",
+          "performer": "벤저민 잰더 · 보스턴 필하모닉",
+          "slot": "익숙한 명곡",
+          "work": "교향곡 5번 ‘운명’ 중 1악장"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-10"
+  "updated": "2026-12-11"
 }

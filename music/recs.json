@@ -898,7 +898,38 @@
           "work": "교향곡 5번 ‘운명’ 중 1악장"
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "born": 1840,
+          "composer": "차이코프스키",
+          "composerYears": "1840–1893",
+          "desc": "영화 <브이 포 벤데타>에서 V가 이 곡에 맞춰 런던의 건물을 폭파하는 장면에 쓰였다. 진짜 대포 소리가 들어가는 축제 같은 서곡.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Jhc4c3zYls8",
+          "note": "",
+          "performer": "보스턴 팝스 오케스트라",
+          "slot": "영화 속 클래식",
+          "work": "1812년 서곡 Op.49"
+        },
+        {
+          "born": 1756,
+          "composer": "모차르트",
+          "composerYears": "1756–1791",
+          "desc": "오페라 <마술피리>에서 밤의 여왕이 분노를 쏟아내는 아리아. 아찔한 초고음으로 유명하다.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=YuBeBjqKSGQ",
+          "note": "",
+          "performer": "디아나 담라우 · 로열 오페라",
+          "slot": "익숙한 명곡",
+          "work": "오페라 <마술피리> 중 '밤의 여왕의 아리아'"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-14"
 }

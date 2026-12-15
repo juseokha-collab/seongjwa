@@ -8,12 +8,12 @@
   var MARGIN_L = 90, MARGIN_R = 90, MARGIN_TOP = 60, MARGIN_BOTTOM = 40;
   var LABEL_PAD = 14;
   var YEAR_ROW_H = 34;
-  var NODE_LABEL_FONT = "Consolas,'JetBrains Mono',monospace";
+  var NODE_LABEL_FONT = "'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
   var measureCtx = document.createElement("canvas").getContext("2d");
   function labelHalfWidth(p){
-    measureCtx.font = "700 12px "+NODE_LABEL_FONT;
+    measureCtx.font = "500 12px "+NODE_LABEL_FONT;
     var nameW = measureCtx.measureText(p.name).width;
-    measureCtx.font = "600 10px "+NODE_LABEL_FONT;
+    measureCtx.font = "400 10px "+NODE_LABEL_FONT;
     var yearW = measureCtx.measureText(yearsLabel(p)).width;
     return Math.max(nameW, yearW)/2;
   }
@@ -491,7 +491,7 @@
       var hintP = emptyHint.querySelector("p");
       var hintBtn = document.getElementById("emptyAddBtn");
       if(cloudSyncing){
-        if(hintP) hintP.innerHTML = "☁ 클라우드에서 기록을 불러오는 중입니다...<br>잠시만 기다려주세요.";
+        if(hintP) hintP.innerHTML = "클라우드에서 기록을 불러오는 중입니다...<br>잠시만 기다려주세요.";
         if(hintBtn) hintBtn.style.display = "none";
       } else {
         if(hintP) hintP.innerHTML = "아직 추가된 인물이 없어요.<br>관심 있는 인물부터 하나씩 채워보세요.";
@@ -820,9 +820,9 @@
   function connRadialPositions(p, pos, layout){
     var list = p.connections.filter(function(c){ return c.sortYear!=null; }).map(function(c, i){
       var t = c.relation || c.name;
-      measureCtx.font = "700 12px "+NODE_LABEL_FONT;
+      measureCtx.font = "500 12px "+NODE_LABEL_FONT;
       var nw = measureCtx.measureText(t).width;
-      measureCtx.font = "600 10px "+NODE_LABEL_FONT;
+      measureCtx.font = "400 10px "+NODE_LABEL_FONT;
       var yw = measureCtx.measureText(yearsLabel(c)).width;
       return {conn:c, i:i, w:Math.max(nw, yw)+10};
     });
@@ -1599,11 +1599,13 @@
   }
 
   // ---------------- theme ----------------
+  var THEME_ICON='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2Z" fill="currentColor"/></svg>';
   function initTheme(){
     var btn=document.getElementById("themeToggle");
     function sync(){
       var isLight = document.documentElement.getAttribute("data-theme")==="light";
-      btn.textContent = isLight ? "☀" : "🌙";
+      btn.innerHTML = THEME_ICON;
+      btn.setAttribute("aria-pressed", isLight ? "true" : "false");
       btn.setAttribute("aria-label", isLight ? "다크 모드로 전환" : "라이트 모드로 전환");
     }
     sync();
@@ -1630,7 +1632,7 @@
     if(body && body.firstChild){
       var tag=document.createElement("div");
       tag.className="spotlight-tag";
-      tag.textContent="🎲 오늘의 리마인드";
+      tag.textContent="오늘의 리마인드";
       body.insertBefore(tag, body.firstChild);
     }
   }
@@ -1732,6 +1734,8 @@
     },
     onSave: null
   };
+  // label widths are measured on a canvas, so measure again once the web font has arrived
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ if(stage) renderAll(); }); }
   function clearSelectionSilent(){
     currentId=null;
     if(stage) stage.classList.remove("selected-fade");

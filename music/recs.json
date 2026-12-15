@@ -929,7 +929,38 @@
           "work": "오페라 <마술피리> 중 '밤의 여왕의 아리아'"
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "born": 1792,
+          "composer": "로시니",
+          "composerYears": "1792–1868",
+          "desc": "영화 <시계태엽 오렌지>에서 알렉스의 장면이 빨리 감기로 펼쳐질 때 흐른다. 말 달리는 듯한 피날레가 압권.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=e13YTwARAB8",
+          "note": "",
+          "performer": "카라얀 · 베를린 필하모닉",
+          "slot": "영화 속 클래식",
+          "work": "오페라 <윌리엄 텔> 서곡"
+        },
+        {
+          "born": 1866,
+          "composer": "에릭 사티",
+          "composerYears": "1866–1925",
+          "desc": "파리 카페의 느린 왈츠. 짐노페디와는 또 다른 사티의 달콤한 얼굴.",
+          "era": "근현대",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=YzpcCVIejSE",
+          "note": "",
+          "performer": "파트리시아 프티봉",
+          "slot": "익숙한 명곡",
+          "work": "나는 너를 원해 (Je te veux)"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

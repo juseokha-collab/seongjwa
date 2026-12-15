@@ -754,7 +754,7 @@
         // edges sit beneath the node layer so they never strike through the selected person's name
         eg.appendChild(el("path",{class:"conn-edge", d:"M"+startX+","+startY+" L"+endX+","+endY, "stroke-linecap":"round"}));
         var ng=el("g",{class:"conn-node"});
-        var connLabelText = conn.relation ? (conn.relation+" "+conn.name) : conn.name;
+        var connLabelText = conn.relation || conn.name;
         var connYearsText = yearsLabel(conn);
         var connLabelW = pl.w;
         ng.appendChild(el("rect",{class:"conn-label-bg", x:cx-connLabelW/2, y:cy-37, width:connLabelW, height:29, rx:5}));
@@ -819,7 +819,7 @@
   // count so labels keep their own vertical room.
   function connRadialPositions(p, pos, layout){
     var list = p.connections.filter(function(c){ return c.sortYear!=null; }).map(function(c, i){
-      var t = c.relation ? (c.relation+" "+c.name) : c.name;
+      var t = c.relation || c.name;
       measureCtx.font = "700 12px "+NODE_LABEL_FONT;
       var nw = measureCtx.measureText(t).width;
       measureCtx.font = "600 10px "+NODE_LABEL_FONT;
@@ -1326,10 +1326,8 @@
     yearInput.value = yearVal;
     row.querySelector(".conn-note").value = conn ? (conn.note||"") : "";
     row.querySelector(".conn-remove").addEventListener("click", function(){ row.remove(); });
-    // picking an existing person from the datalist also fills in their birth-death,
-    // but only when the field is still empty so it never overwrites a typed value
+    // picking an existing person from the datalist fills in their birth-death automatically
     nameInput.addEventListener("input", function(){
-      if(yearInput.value.trim()) return;
       var match = STATE.people.filter(function(x){ return x.id!==editingId && x.name===nameInput.value; })[0];
       if(!match) return;
       var birthStr = formatDateInput(match.sortYear, match.birthMonth, match.birthDay);

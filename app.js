@@ -1472,8 +1472,29 @@
         fields.id=uid("p"); fields.notes=[]; fields.updateCount=0;
         STATE.people.push(fields);
       }
+      syncReciprocalConnections(editingId ? personOf(editingId) : fields);
       closePersonModal();
       commit();
+    });
+  }
+  // when a 인연 entry's name matches another registered person, that person gets this one
+  // added back as a 인연 too — one-directional additions only (never removes or overwrites
+  // an existing reciprocal entry), and leaves the new entry's 호칭 blank since a relation
+  // like "제자" doesn't mean the same thing read in reverse
+  function syncReciprocalConnections(p){
+    (p.connections||[]).forEach(function(c){
+      if(!c.name || c.name===p.name) return;
+      var target = STATE.people.filter(function(x){ return x.id!==p.id && x.name===c.name; })[0];
+      if(!target) return;
+      if(!target.connections) target.connections=[];
+      var already = target.connections.some(function(tc){ return tc.name===p.name; });
+      if(already) return;
+      target.connections.push({
+        id:uid("conn"), name:p.name, relation:null,
+        sortYear:p.sortYear, birthMonth:p.birthMonth, birthDay:p.birthDay,
+        deathYear:p.deathYear, deathMonth:p.deathMonth, deathDay:p.deathDay,
+        note:null
+      });
     });
   }
 

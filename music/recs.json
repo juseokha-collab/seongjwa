@@ -960,7 +960,38 @@
           "work": "나는 너를 원해 (Je te veux)"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "born": 1770,
+          "composer": "베토벤",
+          "composerYears": "1770–1827",
+          "desc": "영화 <다이하드>에서 테러범 일당이 나카토미 빌딩 금고를 여는 순간 울려 퍼진다. 인류애를 노래하는 합창의 절정.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=ljGMhDSSGFU",
+          "note": "",
+          "performer": "니콜라스 맥게건 · 필하모니아 바로크 오케스트라",
+          "slot": "영화 속 클래식",
+          "work": "교향곡 9번 '합창' 중 4악장 '환희의 송가'"
+        },
+        {
+          "born": 1840,
+          "composer": "차이코프스키",
+          "composerYears": "1840–1893",
+          "desc": "첼레스타의 영롱한 소리로 유명한 곡. 크리스마스 시즌마다 어김없이 울려 퍼진다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Rtg_H4e4yqA",
+          "note": "",
+          "performer": "마크 위글스워스 · 본머스 심포니 오케스트라",
+          "slot": "익숙한 명곡",
+          "work": "호두까기 인형 중 '사탕 요정의 춤'"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

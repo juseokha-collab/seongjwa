@@ -991,7 +991,38 @@
           "work": "호두까기 인형 중 '사탕 요정의 춤'"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "items": [
+        {
+          "born": 1873,
+          "composer": "라흐마니노프",
+          "composerYears": "1873–1943",
+          "desc": "영화 <사랑의 은하수>(Somewhere in Time)에서 시간을 거슬러 간 리처드와 엘리즈의 사랑 테마로 쓰였다. 주제를 뒤집어 만든 달콤한 선율이다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=rnfbs34BidM",
+          "note": "",
+          "performer": "미하일 플레트네프",
+          "slot": "영화 속 클래식",
+          "work": "파가니니 주제에 의한 랩소디 Op.43 중 18변주"
+        },
+        {
+          "born": 1685,
+          "composer": "바흐",
+          "composerYears": "1685–1750",
+          "desc": "칸타타 147번의 코랄로, 잔잔히 흐르는 셋잇단 선율 위에 찬송이 얹힌다. 결혼식에서도 자주 들린다.",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=xbQktZ1pOSk",
+          "note": "",
+          "performer": "조너선 스콧(오르간)",
+          "slot": "익숙한 명곡",
+          "work": "예수, 인간 소망의 기쁨 (칸타타 BWV 147 중)"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
 }

@@ -976,6 +976,16 @@
   function escapeHtml(s){
     return (s||"").replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
   }
+  // escapes first, then wraps bare URLs in an <a> — safe because the regex runs on the
+  // already-escaped text, so a quote/ampersand inside a URL is already an entity and can't
+  // break out of the href attribute
+  function linkifyText(s){
+    return escapeHtml(s).replace(/(https?:\/\/[^\s<]+)/g, function(url){
+      var trail="", m=url.match(/([),.!?'"]+)$/);
+      if(m){ trail=m[1]; url=url.slice(0,-trail.length); }
+      return '<a href="'+url+'" target="_blank" rel="noopener" class="bio-link">'+url+'</a>'+trail;
+    });
+  }
 
   // ---------------- detail panel ----------------
   function renderPanel(id){
@@ -1050,7 +1060,7 @@
           '<span class="note-actions">'+
             '<button class="note-edit" data-nid="'+n.id+'" aria-label="노트 수정">✎</button>'+
             '<button class="note-del" data-nid="'+n.id+'" aria-label="노트 삭제">✕</button>'+
-          '</span></div><div class="note-text">'+escapeHtml(n.text)+'</div></div>';
+          '</span></div><div class="note-text">'+linkifyText(n.text)+'</div></div>';
       }
     });
     html+='</div>';
@@ -1748,6 +1758,10 @@
       }
       persistLocal();
       renderAll();
+      // the kept-open panel's person may sit at a very different spot in the cloud-synced
+      // layout than they did in the local snapshot scrollNodeIntoView() already ran against
+      // (e.g. the random spotlight pick, before cloud data has arrived) — re-center now
+      if(currentId) scrollNodeIntoView(currentId);
     },
     setSyncing: function(v){
       cloudSyncing = !!v;

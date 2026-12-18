@@ -1022,7 +1022,38 @@
           "work": "예수, 인간 소망의 기쁨 (칸타타 BWV 147 중)"
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "items": [
+        {
+          "born": 1906,
+          "composer": "쇼스타코비치",
+          "composerYears": "1906–1975",
+          "desc": "영화 <아이즈 와이드 셧>의 오프닝 타이틀과 부부가 파티에 나서는 첫 장면에 흐른다. 우아하면서도 쓸쓸한 왈츠.",
+          "era": "근현대",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=8rqWbPm9hiU",
+          "note": "",
+          "performer": "오클랜드 심포니 오케스트라",
+          "slot": "영화 속 클래식",
+          "work": "재즈 모음곡 2번 중 '왈츠 2번'"
+        },
+        {
+          "born": 1811,
+          "composer": "리스트",
+          "composerYears": "1811–1886",
+          "desc": "느린 도입부 뒤 점점 빨라지는 집시풍 춤곡. 만화 <톰과 제리>로도 익숙한 화려한 피아노곡.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=LdH1hSWGFGU",
+          "note": "",
+          "performer": "발렌티나 리시차",
+          "slot": "익숙한 명곡",
+          "work": "헝가리 광시곡 2번"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }

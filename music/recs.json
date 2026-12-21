@@ -1053,7 +1053,38 @@
           "work": "헝가리 광시곡 2번"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "items": [
+        {
+          "born": 1858,
+          "composer": "푸치니",
+          "composerYears": "1858–1924",
+          "desc": "영화 <미션 임파서블: 로그네이션>의 빈 오페라극장 암살 시도 장면에서, 노래가 고음에 이르는 순간 총성이 울린다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=8uqPnY5hQDs",
+          "note": "",
+          "performer": "루치아노 파바로티",
+          "slot": "영화 속 클래식",
+          "work": "오페라 <투란도트> 중 '공주는 잠 못 이루고'"
+        },
+        {
+          "born": 1685,
+          "composer": "헨델",
+          "composerYears": "1685–1759",
+          "desc": "왕의 템스강 뱃놀이를 위해 쓴 음악. 트럼펫과 호른이 주고받는 선율이 경쾌하다.",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=1h4mAceHmrI",
+          "note": "",
+          "performer": "괴팅겐 페스티벌 오케스트라 · 로런스 커밍스",
+          "slot": "익숙한 명곡",
+          "work": "수상음악 중 '알라 혼파이프'"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-21"
 }

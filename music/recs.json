@@ -1084,7 +1084,38 @@
           "work": "수상음악 중 '알라 혼파이프'"
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "items": [
+        {
+          "born": 1857,
+          "composer": "엘가",
+          "composerYears": "1857–1934",
+          "desc": "영화 <덩케르크>에서 병사들이 귀환하는 마지막 장면에 이 곡의 편곡이 흐른다. 친구를 그린 장엄하고 따뜻한 변주다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=-gTMTTw-WR0",
+          "note": "",
+          "performer": "로열 필하모닉 오케스트라 · 예후디 메뉴인",
+          "slot": "영화 속 클래식",
+          "work": "수수께끼 변주곡 Op.36 중 9변주 '님로드'"
+        },
+        {
+          "born": 1770,
+          "composer": "베토벤",
+          "composerYears": "1770–1827",
+          "desc": "노래하듯 흐르는 느린 선율이 따뜻한 위로를 준다. 비창 소나타에서 가장 사랑받는 악장.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=1FP7NosLxkw",
+          "note": "",
+          "performer": "블라디미르 아시케나지",
+          "slot": "익숙한 명곡",
+          "work": "피아노 소나타 8번 '비창' Op.13 중 2악장"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }

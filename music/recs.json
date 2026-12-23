@@ -1115,7 +1115,38 @@
           "work": "피아노 소나타 8번 '비창' Op.13 중 2악장"
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        {
+          "born": 1797,
+          "composer": "슈베르트",
+          "composerYears": "1797–1828",
+          "desc": "영화 <배리 린든>에서 배리와 린든 부인이 카드 테이블에서 눈빛을 주고받는 장면에 흐른다. 첼로가 여는 쓸쓸하고 아름다운 행진풍 선율.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=-82Gwp_NRZg",
+          "note": "",
+          "performer": "빈 피아노 트리오",
+          "slot": "영화 속 클래식",
+          "work": "피아노 3중주 2번 E♭장조 D.929 중 2악장"
+        },
+        {
+          "born": 1756,
+          "composer": "모차르트",
+          "composerYears": "1756–1791",
+          "desc": "첫 소절만 들어도 알 만한, 애잔하고 빠른 선율의 대표 명곡.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=eGBqnnRPO90",
+          "note": "",
+          "performer": "헤르베르트 폰 카라얀 · 빈 필하모닉",
+          "slot": "익숙한 명곡",
+          "work": "교향곡 40번 g단조 K.550 중 1악장"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }

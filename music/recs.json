@@ -1177,7 +1177,38 @@
           "work": "피아노 협주곡 1번 b♭단조 Op.23 중 1악장"
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "items": [
+        {
+          "born": 1810,
+          "composer": "쇼팽",
+          "composerYears": "1810–1849",
+          "desc": "영화 <피아니스트>에서 슈필만이 라디오 방송국에서 이 곡을 연주하던 중 폭격이 쏟아지는 첫 장면에 쓰였다. 쓸쓸하고 서정적인 선율의 녹턴.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=n9oQEa-d5rU",
+          "note": "",
+          "performer": "브와디스와프 슈필만",
+          "slot": "영화 속 클래식",
+          "work": "녹턴 20번 c#단조 (유작)"
+        },
+        {
+          "born": 1685,
+          "composer": "바흐",
+          "composerYears": "1685–1750",
+          "desc": "평균율 클라비어곡집 1권의 첫 곡. 잔잔한 분산화음이 끝없이 흐르며, 구노의 ‘아베 마리아’ 반주로도 유명하다.",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=ekAD7XOxQJI",
+          "note": "",
+          "performer": "글렌 굴드",
+          "slot": "익숙한 명곡",
+          "work": "평균율 클라비어곡집 1권 중 프렐류드 C장조 BWV 846"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }

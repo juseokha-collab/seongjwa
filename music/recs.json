@@ -1208,7 +1208,38 @@
           "work": "평균율 클라비어곡집 1권 중 프렐류드 C장조 BWV 846"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "items": [
+        {
+          "born": 1671,
+          "composer": "알비노니",
+          "composerYears": "1671–1751",
+          "desc": "영화 <갈리폴리>(1981)에서 전쟁터로 향하는 청년들의 비극을 감싸는 음악으로 쓰였다. 현과 오르간이 쌓아 올리는 깊은 슬픔이 인상적이다(지아조토 편곡).",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=CioHAXtf3C4",
+          "note": "",
+          "performer": "베를린 필하모닉 · 헤르베르트 폰 카라얀",
+          "slot": "영화 속 클래식",
+          "work": "아다지오 g단조"
+        },
+        {
+          "born": 1811,
+          "composer": "리스트",
+          "composerYears": "1811–1886",
+          "desc": "‘위로’라는 제목처럼 잔잔한 선율이 마음을 다독이는 피아노 소품. ‘사랑의 꿈’을 좋아했다면 함께 들어보기 좋다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=MfDmUk7ie6s",
+          "note": "",
+          "performer": "블라디미르 호로비츠",
+          "slot": "익숙한 명곡",
+          "work": "위로 3번 D♭장조 S.172"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-28"
 }

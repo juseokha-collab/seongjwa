@@ -1239,7 +1239,38 @@
           "work": "위로 3번 D♭장조 S.172"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        {
+          "born": 1844,
+          "composer": "림스키코르사코프",
+          "composerYears": "1844–1908",
+          "desc": "오페라 <술탄 황제 이야기> 속 관현악 간주곡. 영화 <샤인>에서 피아니스트 데이비드가 맹렬한 속도로 연주하는 장면에 쓰였다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=59QXMCsx_5E",
+          "note": "",
+          "performer": "웨인 마셜 · 일드프랑스 국립 오케스트라",
+          "slot": "영화 속 클래식",
+          "work": "왕벌의 비행"
+        },
+        {
+          "born": 1685,
+          "composer": "헨델",
+          "composerYears": "1685–1759",
+          "desc": "오라토리오 <솔로몬> 3막의 경쾌한 신포니아. 결혼식 입장곡으로도 사랑받는다.",
+          "era": "바로크",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=jIXXF58UAfA",
+          "note": "",
+          "performer": "할레 오케스트라 · 스티븐 벨",
+          "slot": "익숙한 명곡",
+          "work": "오라토리오 <솔로몬> 중 '시바 여왕의 도착'"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }

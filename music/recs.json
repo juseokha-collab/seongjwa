@@ -1270,7 +1270,38 @@
           "work": "오라토리오 <솔로몬> 중 '시바 여왕의 도착'"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        {
+          "born": 1841,
+          "composer": "드보르작",
+          "composerYears": "1841–1904",
+          "desc": "영화 <드라이빙 미스 데이지>에 삽입된 곡. 물의 요정 루살카가 달에게 사랑을 고백하는 아리아다.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=asyrg_RL6HU",
+          "note": "",
+          "performer": "르네 플레밍 · 야닉 네제세갱 · 메트로폴리탄 오페라",
+          "slot": "영화 속 클래식",
+          "work": "오페라 <루살카> 중 '달에게 바치는 노래'"
+        },
+        {
+          "born": 1756,
+          "composer": "모차르트",
+          "composerYears": "1756–1791",
+          "desc": "피아노 레슨에서 누구나 한 번쯤 쳐 본 '쉬운 소나타'. 맑고 단정한 선율이 돋보인다.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=5O9XIvkC-rk",
+          "note": "",
+          "performer": "랑랑",
+          "slot": "익숙한 명곡",
+          "work": "피아노 소나타 16번 C장조 K.545 중 1악장"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }

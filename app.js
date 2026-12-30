@@ -241,20 +241,61 @@
       if(ticks[j].x <= ticks[j-1].x + MIN_ANCHOR_GAP) ticks[j].x = ticks[j-1].x + MIN_ANCHOR_GAP;
     }
 
+    // Year marks and hand-placed people share one time axis: every pinned person is a point
+    // on the scale too, so a mark can never sit on the wrong side of someone's birth year.
+    var pins = pinnedYears(activePeople);
+    ticks.forEach(function(t, i){
+      var lo = i>0 ? ticks[i-1] : null, hi = null;
+      pins.forEach(function(k){
+        if(k.year<t.year){ if(!lo || k.year>=lo.year) lo=k; }
+        else if(!hi) hi=k;
+      });
+      if(hi && hi.year===t.year){ t.fixed = t.x!==hi.x; t.x=hi.x; return; }
+      if((!lo || t.x>lo.x) && (!hi || t.x<hi.x)) return;
+      t.fixed = true;
+      if(lo && hi) t.x = lo.x+(hi.x-lo.x)*(t.year-lo.year)/(hi.year-lo.year);
+      else if(lo) t.x = lo.x+Math.max(MIN_ANCHOR_GAP, (t.year-lo.year)*PX_PER_YEAR);
+      else t.x = hi.x-(hi.year-t.year)*PX_PER_YEAR;
+    });
+    var tickYears = {};
+    ticks.forEach(function(t){ tickYears[t.year]=true; });
+    var knots = ticks.concat(pins.filter(function(k){ return !tickYears[k.year]; }))
+      .sort(function(a,b){ return a.year-b.year; });
+
     function yearToX(year){
-      var first=ticks[0], last=ticks[ticks.length-1];
+      var first=knots[0], last=knots[knots.length-1];
       if(year<=first.year) return first.x-(first.year-year)*PX_PER_YEAR;
       if(year>=last.year) return last.x+(year-last.year)*PX_PER_YEAR;
-      for(var i=0;i<ticks.length-1;i++){
-        if(year>=ticks[i].year && year<=ticks[i+1].year){
-          var span=ticks[i+1].year-ticks[i].year;
-          var t=span?(year-ticks[i].year)/span:0;
-          return ticks[i].x+t*(ticks[i+1].x-ticks[i].x);
+      for(var i=0;i<knots.length-1;i++){
+        if(year>=knots[i].year && year<=knots[i+1].year){
+          var span=knots[i+1].year-knots[i].year;
+          var t=span?(year-knots[i].year)/span:0;
+          return knots[i].x+t*(knots[i+1].x-knots[i].x);
         }
       }
       return last.x;
     }
     return {yearToX:yearToX, maxX: ticks[ticks.length-1].x, ticks:ticks};
+  }
+  // One {year, x} per birth year placed by hand, strictly left→right. Older saves can hold
+  // positions that contradict their years; keep the longest consistent run and let the
+  // few outliers fall back to the scale, instead of letting one of them drag everyone along.
+  function pinnedYears(people){
+    var seen={}, all=[];
+    people.forEach(function(p){
+      if(p.manualX==null || seen[p.sortYear]) return;
+      seen[p.sortYear]=true; all.push({year:p.sortYear, x:p.manualX});
+    });
+    all.sort(function(a,b){ return a.year-b.year; });
+    var len=[], prev=[], best=-1;
+    all.forEach(function(k,i){
+      len[i]=1; prev[i]=-1;
+      for(var j=0;j<i;j++) if(all[j].x<k.x && len[j]+1>len[i]){ len[i]=len[j]+1; prev[i]=j; }
+      if(best<0 || len[i]>len[best]) best=i;
+    });
+    var out=[];
+    for(var n=best;n>=0;n=prev[n]) out.unshift(all[n]);
+    return out;
   }
   function computeLayout(){
     var active = activeCatIds || STATE.categories.map(function(c){ return c.id; });
@@ -268,7 +309,7 @@
 
     var scale = buildYearToX(minY, maxY, activePeople);
     var xOf = {};
-    activePeople.forEach(function(p){ xOf[p.id] = p.manualX!=null ? p.manualX : scale.yearToX(p.sortYear); });
+    activePeople.forEach(function(p){ xOf[p.id] = scale.yearToX(p.sortYear); });
 
     // pack people within each category into sub-rows so close-in-time people stack vertically
     // instead of being pushed apart horizontally (which would distort the timeline)
@@ -522,14 +563,14 @@
       t.className="year-tick";
       t.style.left=tick.x+"px";
       t.textContent=fmtYear(tick.year);
-      var prevX = i>0 ? layout.ticks[i-1].x : null;
+      var prevTick = i>0 ? layout.ticks[i-1] : null;
       var laterTicks = layout.ticks.slice(i+1); // ticks to the right ride along with the drag
-      t.addEventListener("pointerdown", function(year,el,lo,startX,later){ return function(e){
+      t.addEventListener("pointerdown", function(year,el,prev,startX,later){ return function(e){
         e.preventDefault();
         e.stopPropagation();
         var st = {startClientX:e.clientX, moved:false};
         function clamp(nx){
-          if(lo!=null) nx = Math.max(nx, lo+MIN_ANCHOR_GAP);
+          if(prev) nx = Math.max(nx, prev.x+MIN_ANCHOR_GAP);
           return nx;
         }
         function onMove(ev){
@@ -553,10 +594,16 @@
               }
             });
             if(appliedDx){
-              // people also pinned by a manual drag (manualX) are frozen pixel positions too,
-              // so they need to ride along with this tick or they drift out of chronological order
+              // hand-placed people hold pixel positions, so move them with the mark: born from
+              // this year on → shift along; born between the previous mark and this one →
+              // stretch/squeeze in proportion, exactly like the auto-placed people there
+              if(prev && prev.fixed) STATE.timeAnchors[String(prev.year)] = prev.x;
+              var ratio = prev && startX>prev.x ? (newX-prev.x)/(startX-prev.x) : 1;
               STATE.people.forEach(function(q){
-                if(q.manualX!=null && q.sortYear>=year) q.manualX += appliedDx;
+                if(q.manualX==null) return;
+                var x = layout.pos[q.id] ? layout.pos[q.id].x : q.manualX;
+                if(!prev || q.sortYear>=year) q.manualX = x+appliedDx;
+                else if(q.sortYear>prev.year) q.manualX = prev.x+(x-prev.x)*ratio;
               });
             }
             commit();
@@ -564,7 +611,7 @@
         }
         document.addEventListener("pointermove", onMove);
         document.addEventListener("pointerup", onUp);
-      }; }(tick.year, t, prevX, tick.x, laterTicks));
+      }; }(tick.year, t, prevTick, tick.x, laterTicks));
       yearRow.appendChild(t);
     });
 
@@ -712,9 +759,12 @@
             if(appliedDx){
               STATE.people.forEach(function(q){
                 if(q.sortYear>pp.sortYear && layout.pos[q.id]){
-                  var curX = q.manualX!=null ? q.manualX : layout.pos[q.id].x;
-                  q.manualX = curX + appliedDx;
+                  q.manualX = layout.pos[q.id].x + appliedDx;
                 }
+              });
+              // the year marks after this person ride along too
+              layout.ticks.forEach(function(t){
+                if(t.year>pp.sortYear) STATE.timeAnchors[String(t.year)] = t.x + appliedDx;
               });
             }
             gg.removeAttribute("transform");

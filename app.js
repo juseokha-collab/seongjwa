@@ -57,7 +57,9 @@
       return s;
     }catch(e){ return null; }
   }
+  var wiped = false; // 로그아웃 정리 후 새로고침 전까지 다시 저장되지 않게 막는다
   function persistLocal(){
+    if(wiped) return;
     try{ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }catch(e){}
   }
   function notifyCloud(){ if(window.SEONGJWA && window.SEONGJWA.onSave) window.SEONGJWA.onSave(); }
@@ -1765,6 +1767,15 @@
     },
     setSyncing: function(v){
       cloudSyncing = !!v;
+      if(stage) renderAll();
+    },
+    // 로그아웃 시 이 기기의 인물 기록을 지우고 화면을 비운다 (테마 설정은 유지)
+    wipeLocal: function(){
+      wiped = true;
+      try{ localStorage.removeItem(LS_KEY); }catch(e){}
+      STATE = normalizeState(defaultState());
+      activeCatIds = null;
+      clearSelectionSilent();
       if(stage) renderAll();
     },
     onSave: null

@@ -544,7 +544,7 @@
   </div>
 </div>
 
-<script src="app.js?v=1797900002"></script>
+<script src="app.js?v=1798600001"></script>
 <script>
 (function(){
   if(!window.firebase || !window.FIREBASE_CONFIG || !window.FIREBASE_CONFIG.apiKey || !window.SEONGJWA) return;
@@ -556,12 +556,17 @@
   var area=document.getElementById("authArea");
   area.hidden=false;
   var docRef=null, unsub=null, applying=false, lastJson=null, timer=null;
+  var signedIn=false, loggingOut=false;
+  // 이 기기의 기록이 로그인 계정에서 온 것임을 표시. 하루 앱에서 로그아웃한 경우에도(로그인 공유) 기록을 지우기 위해 쓴다
+  var SYNC_KEY="seongjwa.synced";
+  function isSynced(){ try{ return localStorage.getItem(SYNC_KEY)==="1"; }catch(e){ return false; } }
+  function markSynced(){ try{ localStorage.setItem(SYNC_KEY,"1"); }catch(e){} }
 
   function short(u){ return u.displayName ? u.displayName.split(" ")[0] : (u.email||"사용자"); }
   function renderAuth(user){
     if(user){
       area.innerHTML='<span class="auth-user"><span class="auth-dot"></span>'+short(user)+'</span><button class="btn ghost" id="sOut">로그아웃</button>';
-      document.getElementById("sOut").onclick=function(){ if(unsub){unsub();unsub=null;} auth.signOut(); };
+      document.getElementById("sOut").onclick=signOutAndWipe;
     }else{
       area.innerHTML='<button class="btn primary" id="sIn">Google 로그인으로 동기화</button>';
       document.getElementById("sIn").onclick=function(){
@@ -576,7 +581,37 @@
     }
   }
 
+  // 이 기기의 기록과 Firestore 캐시를 지우고 새로고침
+  function wipeAndReload(){
+    loggingOut=true;
+    if(timer){ clearTimeout(timer); timer=null; }
+    if(unsub){ unsub(); unsub=null; }
+    SEONGJWA.onSave=null; docRef=null;
+    SEONGJWA.wipeLocal();
+    try{ localStorage.removeItem(SYNC_KEY); }catch(e){}
+    db.terminate()
+      .then(function(){ return db.clearPersistence(); })
+      .catch(function(e){ console.warn("logout cleanup", e&&e.message); })
+      .then(function(){ location.reload(); });
+  }
+  // 로그아웃: 대기 중인 변경 업로드 → 로그아웃 → 기록 삭제
+  function signOutAndWipe(){
+    var btn=document.getElementById("sOut");
+    function restore(){ loggingOut=false; if(btn){ btn.disabled=false; btn.textContent="로그아웃"; } }
+    if(btn){ btn.disabled=true; btn.textContent="로그아웃 중…"; }
+    if(timer) pushNow();
+    new Promise(function(res){
+      var t=setTimeout(function(){ res(false); }, 8000);
+      db.waitForPendingWrites().then(function(){ clearTimeout(t); res(true); }).catch(function(){ clearTimeout(t); res(false); });
+    }).then(function(ok){
+      if(!ok && !confirm("아직 클라우드에 올라가지 않은 변경이 있을 수 있어요(네트워크 확인).\n그래도 로그아웃하면 올라가지 않은 변경은 사라집니다. 계속할까요?")){ restore(); return; }
+      loggingOut=true;
+      return auth.signOut().then(wipeAndReload, function(e){ restore(); alert("로그아웃 실패: "+(e&&e.message||e)); });
+    });
+  }
+
   function pushNow(){
+    if(timer){ clearTimeout(timer); timer=null; }
     if(!docRef) return;
     var json=JSON.stringify(SEONGJWA.get());
     lastJson=json;
@@ -584,33 +619,49 @@
   }
   function schedulePush(){ if(timer) clearTimeout(timer); timer=setTimeout(pushNow,700); }
 
-  auth.onAuthStateChanged(function(user){
-    renderAuth(user);
-    if(unsub){ unsub(); unsub=null; }
-    if(!user){ docRef=null; lastJson=null; SEONGJWA.onSave=null; if(SEONGJWA.setSyncing) SEONGJWA.setSyncing(false); return; }
-    if(SEONGJWA.setSyncing) SEONGJWA.setSyncing(true);
-    docRef=db.collection("users").doc(user.uid).collection("seongjwa").doc("state");
-    docRef.get().then(function(snap){
+  // 클라우드 기록을 다 불러온 뒤에만 업로드를 허용한다 (빈 화면 상태가 클라우드를 덮어쓰지 않도록)
+  function loadCloud(ref){
+    ref.get().then(function(snap){
+      if(docRef!==ref) return;
       var d=snap.exists?snap.data():null;
       if(d && d.json){
         lastJson=d.json;
-        applying=true; try{ SEONGJWA.replace(JSON.parse(d.json)); }catch(e){ console.warn("cloud state parse failed, leaving local state untouched", e); } applying=false;
+        applying=true;
+        try{ SEONGJWA.replace(JSON.parse(d.json)); }
+        finally{ applying=false; }
       }else if(!snap.exists){
         // genuinely no cloud copy yet for this account — safe to seed it from local state
         pushNow();
       }else{
         // doc exists but looks malformed; don't risk overwriting it with a blank/local push
-        console.warn("cloud doc exists but has no json field — leaving it untouched");
+        throw new Error("cloud doc exists but has no json field");
       }
-      if(SEONGJWA.setSyncing) SEONGJWA.setSyncing(false);
-      unsub=docRef.onSnapshot(function(doc){
+      markSynced();
+      SEONGJWA.onSave=function(){ if(applying) return; schedulePush(); };
+      SEONGJWA.setSyncing(false);
+      unsub=ref.onSnapshot(function(doc){
         if(!doc.exists || doc.metadata.hasPendingWrites) return;
         var dd=doc.data(); if(!dd||!dd.json||dd.json===lastJson) return;
         lastJson=dd.json;
         applying=true; try{ SEONGJWA.replace(JSON.parse(dd.json)); }catch(e){} applying=false;
       });
-    }).catch(function(e){ console.warn("sync load fail", e); if(SEONGJWA.setSyncing) SEONGJWA.setSyncing(false); });
-    SEONGJWA.onSave=function(){ if(applying) return; schedulePush(); };
+    }).catch(function(e){
+      console.warn("sync load fail, retrying", e);
+      setTimeout(function(){ if(docRef===ref) loadCloud(ref); }, 5000);
+    });
+  }
+
+  auth.onAuthStateChanged(function(user){
+    if(loggingOut) return;
+    if(!user && (signedIn || isSynced())){ wipeAndReload(); return; }   // 다른 탭이나 하루 앱에서 로그아웃한 경우
+    renderAuth(user);
+    if(unsub){ unsub(); unsub=null; }
+    SEONGJWA.onSave=null;
+    if(!user){ docRef=null; lastJson=null; SEONGJWA.setSyncing(false); return; }
+    signedIn=true;
+    SEONGJWA.setSyncing(true);
+    docRef=db.collection("users").doc(user.uid).collection("seongjwa").doc("state");
+    loadCloud(docRef);
   });
 })();
 </script>

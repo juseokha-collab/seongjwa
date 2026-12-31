@@ -1301,7 +1301,38 @@
           "work": "피아노 소나타 16번 C장조 K.545 중 1악장"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        {
+          "born": 1835,
+          "composer": "생상스",
+          "composerYears": "1835–1921",
+          "desc": "영화 <꼬마 돼지 베이브>의 주제 선율로 쓰여, 베이브가 양몰이 대회를 마치는 마지막 장면을 장엄하게 채운다. 오르간과 관현악이 함께 터지는 피날레.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=idL1kQex-ss",
+          "note": "",
+          "performer": "조르주 프레트르 · 파리 음악원 관현악단 · 모리스 뒤뤼플레(오르간)",
+          "slot": "영화 속 클래식",
+          "work": "교향곡 3번 c단조 ‘오르간’ Op.78 중 피날레 (마에스토소)"
+        },
+        {
+          "born": 1866,
+          "composer": "에릭 사티",
+          "composerYears": "1866–1925",
+          "desc": "짐노페디 세 곡 중 마지막 곡. 1번처럼 느리고 담담한 선율이 조금 더 어둡고 고요하게 흐른다.",
+          "era": "근현대",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Mmls54-p_UI",
+          "note": "",
+          "performer": "알레산드로 시모네토",
+          "slot": "익숙한 명곡",
+          "work": "짐노페디 3번"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }

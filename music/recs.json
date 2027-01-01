@@ -1332,7 +1332,38 @@
           "work": "짐노페디 3번"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "born": 1857,
+          "composer": "레온카발로",
+          "composerYears": "1857–1919",
+          "desc": "영화 <언터처블>에서 카포네가 오페라를 보며 눈물 흘리는 사이 부하들이 말론을 습격하는 장면에 쓰였다. 웃어야 하는 광대의 슬픔을 노래한 아리아.",
+          "era": "낭만",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=Z0PMq4XGtZ4",
+          "note": "",
+          "performer": "루치아노 파바로티",
+          "slot": "영화 속 클래식",
+          "work": "오페라 <팔리아치> 중 '의상을 입어라'"
+        },
+        {
+          "born": 1770,
+          "composer": "베토벤",
+          "composerYears": "1770–1827",
+          "desc": "따뜻하고 노래하듯 흐르는 선율로 사랑받는 베토벤의 바이올린 소품.",
+          "era": "고전",
+          "liked": false,
+          "link": "https://www.youtube.com/watch?v=YXG-1_EpR78",
+          "note": "",
+          "performer": "안네소피 무터 · 만프레트 호넥 · 베를린 슈타츠카펠레",
+          "slot": "익숙한 명곡",
+          "work": "바이올린 로망스 2번 F장조 Op.50"
+        }
+      ]
     }
   ],
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
